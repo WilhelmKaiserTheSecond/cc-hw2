@@ -1,0 +1,7 @@
+.git
+tests/
+postman/
+site/
+requirements-dev.txt
+pytest.ini
+tools/
