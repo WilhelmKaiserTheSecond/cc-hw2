@@ -44,7 +44,7 @@ def _make_handler(data_dir: str):
                     payload = json.loads(raw.decode("utf-8"))
                     name = payload["name"]
                     ticket = join(queue_path, name)
-                except Exception:
+                except (json.JSONDecodeError, KeyError, ValueError, TypeError, UnicodeDecodeError):
                     self._send(400, "invalid name")
                     return
                 self._send(200, str(ticket))
